@@ -1,0 +1,62 @@
+<ContentDialog
+    x:Class="HpM1132Studio.Views.FlipPaperDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="14" MinWidth="420">
+        <Border CornerRadius="8"
+                Padding="16"
+                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1">
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center" Spacing="6">
+                    <Border CornerRadius="6" Padding="12,10" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <FontIcon Glyph="&#xE749;" FontSize="28" />
+                    </Border>
+                    <TextBlock x:Name="DiagramOutLabel"
+                               Text="Khay ra trên (Úp mặt)"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                    <FontIcon Glyph="&#xE72A;" FontSize="22" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    <TextBlock x:Name="FlipEdgeBadge"
+                               Text="Long Edge"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="6">
+                    <Border CornerRadius="6" Padding="12,10" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <FontIcon Glyph="&#xE8A5;" FontSize="28" />
+                    </Border>
+                    <TextBlock x:Name="DiagramInLabel"
+                               Text="Khay nạp dưới (Mặt trắng lên)"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="Step1Text" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}" />
+        <TextBlock x:Name="Step2Text" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}" />
+
+        <InfoBar x:Name="RemoveTopSheetBar"
+                 Severity="Warning"
+                 IsClosable="False"
+                 IsOpen="False" />
+    </StackPanel>
+</ContentDialog>
