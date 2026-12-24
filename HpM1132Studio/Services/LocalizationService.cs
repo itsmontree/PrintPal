@@ -199,7 +199,9 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["PrintHookStatusOn"] = "Đang bật — Máy in ảo \"PrintPal\" đã sẵn sàng",
         ["PrintHookStatusOff"] = "Đang tắt",
         ["SettingsStartWithWindows"] = "Khởi động cùng Windows",
-        ["SettingsStartWithWindowsDesc"] = "Tự động mở PrintPal khi bạn đăng nhập vào Windows."
+        ["SettingsStartWithWindowsDesc"] = "Tự động mở PrintPal khi bạn đăng nhập vào Windows.",
+        ["TrayOpen"] = "Mở PrintPal",
+        ["TrayExit"] = "Thoát hoàn toàn"
     };
 
     private static readonly Dictionary<string, string> En = new()
@@ -358,6 +360,8 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["PrintHookStatusOn"] = "Enabled — Virtual printer \"PrintPal\" is active",
         ["PrintHookStatusOff"] = "Disabled",
         ["SettingsStartWithWindows"] = "Start with Windows",
-        ["SettingsStartWithWindowsDesc"] = "Automatically launch PrintPal when you sign in to Windows."
+        ["SettingsStartWithWindowsDesc"] = "Automatically launch PrintPal when you sign in to Windows.",
+        ["TrayOpen"] = "Open PrintPal",
+        ["TrayExit"] = "Exit PrintPal"
     };
 }

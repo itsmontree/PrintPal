@@ -16,6 +16,8 @@ public sealed partial class MainWindow : Window
     private static extern bool SetForegroundWindow(IntPtr hWnd);
 
     private readonly SpoolerMonitorService _spooler = new();
+    private readonly TrayIconService _trayIcon;
+    private bool _isExiting;
 
     public string? ActivePrinterName { get; private set; }
     public PrintHookService PrintHook { get; } = new();
@@ -35,6 +37,16 @@ public sealed partial class MainWindow : Window
         if (File.Exists(iconPath))
             AppWindow.SetIcon(iconPath);
 
+        IntPtr hwnd = WindowNative.GetWindowHandle(this);
+        _trayIcon = new TrayIconService(
+            hwnd,
+            iconPath,
+            () => DispatcherQueue.TryEnqueue(RestoreFromTray),
+            () => DispatcherQueue.TryEnqueue(ExitApplication),
+            () => (LocalizationService.Instance["TrayOpen"], LocalizationService.Instance["TrayExit"]));
+
+        AppWindow.Closing += AppWindow_Closing;
+
         ActivePrinterName = !string.IsNullOrWhiteSpace(AppSettingsService.Instance.Current.DefaultPrinter)
             ? AppSettingsService.Instance.Current.DefaultPrinter
             : _spooler.GetInstalledPrinters().FirstOrDefault();
@@ -47,9 +59,47 @@ public sealed partial class MainWindow : Window
         {
             PrintHook.StartWatching();
         }
-        Closed += (_, _) => PrintHook.Dispose();
+        Closed += (_, _) =>
+        {
+            _trayIcon.Dispose();
+            PrintHook.Dispose();
+        };
 
         NavView.SelectedItem = NavPrintItem;
+    }
+
+    private void AppWindow_Closing(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowClosingEventArgs args)
+    {
+        if (!_isExiting && AppSettingsService.Instance.Current.PrintHookEnabled)
+        {
+            args.Cancel = true;
+            HideToTray();
+        }
+        else
+        {
+            _trayIcon.Dispose();
+        }
+    }
+
+    public void HideToTray()
+    {
+        _trayIcon.Show();
+        AppWindow.Hide();
+    }
+
+    public void RestoreFromTray()
+    {
+        AppWindow.Show();
+        Activate();
+        SetForegroundWindow(WindowNative.GetWindowHandle(this));
+    }
+
+    public void ExitApplication()
+    {
+        _isExiting = true;
+        _trayIcon.Dispose();
+        PrintHook.Dispose();
+        Close();
     }
 
     private void PrintHook_DocumentCaptured(object? sender, string pdfPath)
@@ -58,8 +108,7 @@ public sealed partial class MainWindow : Window
         {
             NavView.SelectedItem = NavPrintItem;
             ContentFrame.Navigate(typeof(PrintPage), pdfPath);
-            Activate();
-            SetForegroundWindow(WindowNative.GetWindowHandle(this));
+            RestoreFromTray();
         });
     }
 

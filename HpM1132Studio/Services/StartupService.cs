@@ -36,7 +36,7 @@ public static class StartupService
             {
                 string target = exePath ?? Environment.ProcessPath ?? string.Empty;
                 if (!string.IsNullOrWhiteSpace(target))
-                    key.SetValue(ValueName, $"\"{target}\"");
+                    key.SetValue(ValueName, $"\"{target}\" --startup");
             }
             else
             {

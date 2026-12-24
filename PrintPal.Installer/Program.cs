@@ -17,6 +17,10 @@ internal static class Program
             return;
         }
 
-        Application.Run(new SetupWizardForm());
+        using var langDialog = new LanguageDialogForm();
+        if (langDialog.ShowDialog() != DialogResult.OK)
+            return;
+
+        Application.Run(new SetupWizardForm(langDialog.IsVietnamese));
     }
 }

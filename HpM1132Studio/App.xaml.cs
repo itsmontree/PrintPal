@@ -17,7 +17,14 @@ public partial class App : Application
     {
         MainWindowInstance = new MainWindow();
         ApplySavedTheme();
-        MainWindowInstance.Activate();
+
+        bool isStartupLaunch = Environment.GetCommandLineArgs()
+            .Any(a => a.Equals("--startup", StringComparison.OrdinalIgnoreCase));
+
+        if (isStartupLaunch && AppSettingsService.Instance.Current.PrintHookEnabled)
+            MainWindowInstance.HideToTray();
+        else
+            MainWindowInstance.Activate();
     }
 
     public static void ApplySavedTheme()
