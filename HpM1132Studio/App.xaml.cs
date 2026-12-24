@@ -21,7 +21,7 @@ public partial class App : Application
         bool isStartupLaunch = Environment.GetCommandLineArgs()
             .Any(a => a.Equals("--startup", StringComparison.OrdinalIgnoreCase));
 
-        if (isStartupLaunch && AppSettingsService.Instance.Current.PrintHookEnabled)
+        if (isStartupLaunch && AppSettingsService.Instance.Current.MinimizeToTrayOnClose)
             MainWindowInstance.HideToTray();
         else
             MainWindowInstance.Activate();

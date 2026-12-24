@@ -83,6 +83,27 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1">
+                <StackPanel Spacing="6">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="MinimizeToTrayLabel" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <ToggleSwitch x:Name="MinimizeToTrayToggle" Grid.Column="1" Toggled="MinimizeToTrayToggle_Toggled" />
+                    </Grid>
+                    <TextBlock x:Name="MinimizeToTrayDescText"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border CornerRadius="8"
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
                 <StackPanel Spacing="8">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>

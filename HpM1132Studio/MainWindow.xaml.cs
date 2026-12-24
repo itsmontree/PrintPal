@@ -70,7 +70,7 @@ public sealed partial class MainWindow : Window
 
     private void AppWindow_Closing(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowClosingEventArgs args)
     {
-        if (!_isExiting && AppSettingsService.Instance.Current.PrintHookEnabled)
+        if (!_isExiting && AppSettingsService.Instance.Current.MinimizeToTrayOnClose)
         {
             args.Cancel = true;
             HideToTray();

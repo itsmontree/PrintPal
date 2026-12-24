@@ -49,6 +49,7 @@ public sealed partial class SettingsPage : Page
 
         PrintHookToggle.IsOn = settings.PrintHookEnabled;
         StartWithWindowsToggle.IsOn = StartupService.IsEnabled();
+        MinimizeToTrayToggle.IsOn = settings.MinimizeToTrayOnClose;
         UpdatePrintHookStatusText();
     }
 
@@ -66,6 +67,8 @@ public sealed partial class SettingsPage : Page
         PrintHookDescText.Text = loc["SettingsPrintHookDesc"];
         StartWithWindowsLabel.Text = loc["SettingsStartWithWindows"];
         StartWithWindowsDescText.Text = loc["SettingsStartWithWindowsDesc"];
+        MinimizeToTrayLabel.Text = loc["SettingsMinimizeToTray"];
+        MinimizeToTrayDescText.Text = loc["SettingsMinimizeToTrayDesc"];
         UpdatePrintHookStatusText();
     }
 
@@ -126,6 +129,13 @@ public sealed partial class SettingsPage : Page
         bool enable = StartWithWindowsToggle.IsOn;
         StartupService.SetEnabled(enable);
         AppSettingsService.Instance.Current.StartWithWindows = enable;
+        AppSettingsService.Instance.Save();
+    }
+
+    private void MinimizeToTrayToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_isInitializing) return;
+        AppSettingsService.Instance.Current.MinimizeToTrayOnClose = MinimizeToTrayToggle.IsOn;
         AppSettingsService.Instance.Save();
     }
 

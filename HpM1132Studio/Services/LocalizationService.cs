@@ -200,6 +200,8 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["PrintHookStatusOff"] = "Đang tắt",
         ["SettingsStartWithWindows"] = "Khởi động cùng Windows",
         ["SettingsStartWithWindowsDesc"] = "Tự động mở PrintPal khi bạn đăng nhập vào Windows.",
+        ["SettingsMinimizeToTray"] = "Thu gọn xuống khay hệ thống khi đóng",
+        ["SettingsMinimizeToTrayDesc"] = "Bấm nút đóng (X) sẽ ẩn PrintPal xuống khay hệ thống thay vì thoát hẳn. Nhấp chuột phải vào biểu tượng ở khay hệ thống để thoát.",
         ["TrayOpen"] = "Mở PrintPal",
         ["TrayExit"] = "Thoát hoàn toàn"
     };
@@ -361,6 +363,8 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["PrintHookStatusOff"] = "Disabled",
         ["SettingsStartWithWindows"] = "Start with Windows",
         ["SettingsStartWithWindowsDesc"] = "Automatically launch PrintPal when you sign in to Windows.",
+        ["SettingsMinimizeToTray"] = "Minimize to system tray on close",
+        ["SettingsMinimizeToTrayDesc"] = "Clicking Close (X) hides PrintPal to the system tray instead of exiting. Right-click the tray icon to exit.",
         ["TrayOpen"] = "Open PrintPal",
         ["TrayExit"] = "Exit PrintPal"
     };

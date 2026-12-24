@@ -11,6 +11,7 @@ public sealed class AppSettings
     public bool DefaultImmediatePrint { get; set; } = true;
     public bool PrintHookEnabled { get; set; } = false;
     public bool StartWithWindows { get; set; } = false;
+    public bool MinimizeToTrayOnClose { get; set; } = true;
 }
 
 public sealed class AppSettingsService
@@ -29,6 +30,22 @@ public sealed class AppSettingsService
         Directory.CreateDirectory(dir);
         _settingsPath = Path.Combine(dir, "settings.json");
         Current = Load();
+
+        string installerLangPath = Path.Combine(dir, "installer-lang.txt");
+        if (File.Exists(installerLangPath))
+        {
+            try
+            {
+                string lang = File.ReadAllText(installerLangPath).Trim();
+                if (lang is "vi-VN" or "en-US")
+                {
+                    Current.Language = lang;
+                    Save();
+                }
+                File.Delete(installerLangPath);
+            }
+            catch { }
+        }
     }
 
     private AppSettings Load()
